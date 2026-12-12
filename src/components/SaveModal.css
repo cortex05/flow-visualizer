@@ -1,0 +1,57 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.modal {
+  box-sizing: border-box;
+  width: min(360px, 90vw);
+  overflow: hidden;
+  background: #4a4a4a;
+  border: 4px solid #000;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.modal-message {
+  margin: 0;
+  padding: 32px 20px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Two equal halves across the bottom: Yes on the left, No on the right. */
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 4px solid #000;
+}
+
+.modal-button {
+  padding: 14px 0;
+  border: none;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+  cursor: pointer;
+}
+
+.modal-button.yes {
+  background: #6abf69;
+  border-right: 4px solid #000;
+}
+
+.modal-button.no {
+  background: #e05a5a;
+}
+
+.modal-button:hover {
+  filter: brightness(1.1);
+}

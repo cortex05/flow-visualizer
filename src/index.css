@@ -23,3 +23,32 @@ body {
 .react-flow {
   --xy-background-color: #000;
 }
+
+/* Short-lived confirmation message, e.g. after saving. */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  padding: 10px 18px;
+  background: #6abf69;
+  border: 4px solid #000;
+  border-radius: 6px;
+  color: #111;
+  font-weight: 600;
+  pointer-events: none;
+  animation: toast-in 150ms ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+/* Neutral variant for non-success messages, e.g. "Nothing to save". */
+.toast.info {
+  background: #d9d9d9;
+}

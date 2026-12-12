@@ -47,3 +47,7 @@ body.is-dragging * {
   cursor: grabbing !important;
   user-select: none;
 }
+
+.palette-item:not(.draggable) {
+  cursor: pointer;
+}

@@ -16,7 +16,11 @@ export const NODE_STYLES: Record<CreatableNodeType, { color: string; width: numb
 
 export const SAVE_COLOR = '#6abf69'
 
-export type TextData = { text: string; editing?: boolean }
+export type TextData = {
+  text: string
+  editing?: boolean
+  createdAt?: number // ms timestamp; the earliest one names the saved plan
+}
 export type LabelNodeType = Node<TextData, 'label'>
 export type BoxNodeType = Node<TextData, 'box'>
 export type DiagramNode = LabelNodeType | BoxNodeType

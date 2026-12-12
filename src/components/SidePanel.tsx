@@ -4,13 +4,19 @@ import { useReactFlow, type XYPosition } from '@xyflow/react'
 import { NODE_STYLES, SAVE_COLOR, type CreatableNodeType } from '../diagram/config'
 import './SidePanel.css'
 
-type PaletteItem = { key: string; label: string; color: string; createType?: CreatableNodeType }
+type PaletteItem = {
+  key: string
+  label: string
+  color: string
+  createType?: CreatableNodeType // draggable onto the canvas
+  action?: 'save' // plain button
+}
 
 // Add new panel buttons here; the panel grows to fit them.
 const ITEMS: PaletteItem[] = [
   { key: 'label', label: 'Label', color: NODE_STYLES.label.color, createType: 'label' },
   { key: 'box', label: 'Box', color: NODE_STYLES.box.color, createType: 'box' },
-  { key: 'save', label: 'save', color: SAVE_COLOR }, // no action yet
+  { key: 'save', label: 'save', color: SAVE_COLOR, action: 'save' },
 ]
 
 type DragInfo = {
@@ -24,9 +30,10 @@ type DragInfo = {
 
 type Props = {
   onCreate: (type: CreatableNodeType, screenTopLeft: XYPosition) => void
+  onSave: () => void
 }
 
-export function SidePanel({ onCreate }: Props) {
+export function SidePanel({ onCreate, onSave }: Props) {
   const { getZoom } = useReactFlow()
   const panelRef = useRef<HTMLDivElement>(null)
   const [drag, setDrag] = useState<DragInfo | null>(null)
@@ -100,6 +107,7 @@ export function SidePanel({ onCreate }: Props) {
             className={`palette-item${item.createType ? ' draggable' : ''}`}
             style={{ background: item.color }}
             onPointerDown={(e) => startDrag(e, item)}
+            onClick={item.action === 'save' ? onSave : undefined}
           >
             {item.label}
           </div>

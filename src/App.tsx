@@ -1,4 +1,4 @@
-import { useCallback } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -24,6 +24,8 @@ import '@xyflow/react/dist/style.css'
 import './nodes/nodes.css'
 
 import { SidePanel } from './components/SidePanel'
+import { SaveModal } from './components/SaveModal'
+import { savePlan } from './diagram/storage'
 import { LabelNode } from './nodes/LabelNode'
 import { BoxNode, type Side } from './nodes/BoxNode'
 import { EDGE_COLOR, NODE_STYLES, newId, type CreatableNodeType, type DiagramNode } from './diagram/config'
@@ -56,14 +58,34 @@ const isValidConnection: IsValidConnection = (c) => c.source !== c.target
 function Editor() {
   const [nodes, setNodes, onNodesChange] = useNodesState<DiagramNode>([])
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([])
-  const { screenToFlowPosition, getInternalNode } = useReactFlow()
+  const { screenToFlowPosition, getInternalNode, getNodes, getEdges } = useReactFlow<DiagramNode, Edge>()
+  const [saveOpen, setSaveOpen] = useState(false)
+  const [toast, setToast] = useState<{ text: string; kind: 'success' | 'info' } | null>(null)
+
+  // Hide the confirmation after a few seconds.
+  useEffect(() => {
+    if (!toast) return
+    const timer = setTimeout(() => setToast(null), 2500)
+    return () => clearTimeout(timer)
+  }, [toast])
+
+  const confirmSave = useCallback(() => {
+    try {
+      const key = savePlan(getNodes(), getEdges())
+      setToast(key ? { text: `Saved as ${key}`, kind: 'success' } : { text: 'Nothing to save', kind: 'info' })
+    } catch (err) {
+      console.error(err)
+      window.alert('Could not save the plan to local storage.')
+    }
+    setSaveOpen(false)
+  }, [getNodes, getEdges])
 
   // Adds a node, selects it and opens its text for editing.
   const addTextNode = useCallback(
     (type: CreatableNodeType, position: XYPosition, id = newId()) => {
       setNodes((nds) => [
         ...nds.map((n) => (n.selected ? { ...n, selected: false } : n)),
-        { id, type, position, data: { text: '', editing: true }, selected: true },
+        { id, type, position, data: { text: '', editing: true, createdAt: Date.now() }, selected: true },
       ])
       return id
     },
@@ -156,7 +178,13 @@ function Editor() {
           zoomable
         />
       </ReactFlow>
-      <SidePanel onCreate={createFromPanel} />
+      <SidePanel onCreate={createFromPanel} onSave={() => setSaveOpen(true)} />
+      {saveOpen && <SaveModal onYes={confirmSave} onNo={() => setSaveOpen(false)} />}
+      {toast && (
+        <div className={`toast ${toast.kind}`} role="status">
+          {toast.text}
+        </div>
+      )}
     </div>
   )
 }
