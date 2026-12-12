@@ -38,7 +38,11 @@ The installed `@xyflow/react` is **v13**. Most docs and examples online are for 
 - Non-draggable panel buttons (`save`, `load`) send a `PanelAction` up to App through `onAction`.
 
 **Edges** must always be built with the `arrowEdge()` helper in `App.tsx`. It sets `type: 'arrow'`, `animated: true` (restyled in `index.css` as round dots flowing toward the arrowhead), the stroke and the closed arrowhead.
-- `ArrowEdge` (`src/edges/`) renders the line, plus a delete × at the midpoint when the edge is selected.
+- `ArrowEdge` (`src/edges/`) draws a right-angled path from `routeOrthogonal()` (`src/edges/routing.ts`) and shows a delete × at the path's midpoint when the edge is selected.
+  - `routeOrthogonal()` runs A* on a sparse grid made from the obstacles' inflated edges. The cost is length plus a penalty per bend. Every node is an obstacle, including the edge's own two boxes.
+  - The edge reads all nodes through `useNodes()`, so it reroutes live whenever any node moves.
+  - Routes are always recalculated and never saved.
+  - The router is pure TypeScript with no React, so it can be tested on its own with `node --experimental-strip-types` (import it through a `file:///` URL on Windows).
 - `onConnectEnd` handles a connection released anywhere other than a handle:
   - on another box's body → connect to that box
   - on a label, a lonebox or the source box itself → do nothing
