@@ -18,7 +18,7 @@ const ITEMS: PaletteItem[] = [
   { key: 'label', label: 'Label', color: NODE_STYLES.label.color, createType: 'label' },
   { key: 'box', label: 'Box', color: NODE_STYLES.box.color, createType: 'box' },
   { key: 'lonebox', label: 'Lone Box', color: NODE_STYLES.lonebox.color, createType: 'lonebox' },
-  { key: 'save', label: 'save', color: SAVE_COLOR, action: 'save' },
+  { key: 'save', label: 'Save', color: SAVE_COLOR, action: 'save' },
   { key: 'load', label: 'Load', color: LOAD_COLOR, textColor: '#fff', action: 'load' },
 ]
 
