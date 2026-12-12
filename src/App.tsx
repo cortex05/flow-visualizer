@@ -37,12 +37,14 @@ import { EDGE_COLOR, NODE_STYLES, newId, type CreatableNodeType, type DiagramNod
 const nodeTypes: NodeTypes = { label: PlainNode, box: BoxNode, lonebox: PlainNode }
 const edgeTypes: EdgeTypes = { arrow: ArrowEdge }
 
-// Every arrow gets the same look: a light line ending in a closed arrowhead.
+// Every arrow gets the same look: a light dotted line, flowing from source to
+// target, ending in a closed arrowhead.
 const arrowEdge = (connection: Connection, id: string = newId()): Edge => ({
   ...connection,
   id,
   type: 'arrow',
-  style: { stroke: EDGE_COLOR, strokeWidth: 2 },
+  animated: true, // dotted line flowing toward the arrowhead (styled in index.css)
+  style: { stroke: EDGE_COLOR, strokeWidth: 3 }, // 3px so the round dots read clearly
   markerEnd: { type: MarkerType.ArrowClosed, color: EDGE_COLOR },
 })
 

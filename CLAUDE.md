@@ -37,7 +37,7 @@ The installed `@xyflow/react` is **v13**. Most docs and examples online are for 
 - A node is created only if the ghost is released *fully outside* the panel's bounds.
 - Non-draggable panel buttons (`save`, `load`) send a `PanelAction` up to App through `onAction`.
 
-**Edges** must always be built with the `arrowEdge()` helper in `App.tsx`. It sets `type: 'arrow'`, the stroke and the closed arrowhead.
+**Edges** must always be built with the `arrowEdge()` helper in `App.tsx`. It sets `type: 'arrow'`, `animated: true` (restyled in `index.css` as round dots flowing toward the arrowhead), the stroke and the closed arrowhead.
 - `ArrowEdge` (`src/edges/`) renders the line, plus a delete × at the midpoint when the edge is selected.
 - `onConnectEnd` handles a connection released anywhere other than a handle:
   - on another box's body → connect to that box
