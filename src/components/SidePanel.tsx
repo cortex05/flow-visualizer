@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useReactFlow, type XYPosition } from '@xyflow/react'
-import { NODE_STYLES, SAVE_COLOR, type CreatableNodeType } from '../diagram/config'
+import { LOAD_COLOR, NODE_STYLES, SAVE_COLOR, type CreatableNodeType } from '../diagram/config'
 import './SidePanel.css'
 
 type PaletteItem = {
   key: string
   label: string
   color: string
+  textColor?: string
   createType?: CreatableNodeType // draggable onto the canvas
-  action?: 'save' // plain button
+  action?: PanelAction // plain button
 }
 
 // Add new panel buttons here; the panel grows to fit them.
@@ -18,7 +19,10 @@ const ITEMS: PaletteItem[] = [
   { key: 'box', label: 'Box', color: NODE_STYLES.box.color, createType: 'box' },
   { key: 'lonebox', label: 'Lone Box', color: NODE_STYLES.lonebox.color, createType: 'lonebox' },
   { key: 'save', label: 'save', color: SAVE_COLOR, action: 'save' },
+  { key: 'load', label: 'Load', color: LOAD_COLOR, textColor: '#fff', action: 'load' },
 ]
+
+export type PanelAction = 'save' | 'load'
 
 type DragInfo = {
   type: CreatableNodeType
@@ -31,10 +35,10 @@ type DragInfo = {
 
 type Props = {
   onCreate: (type: CreatableNodeType, screenTopLeft: XYPosition) => void
-  onSave: () => void
+  onAction: (action: PanelAction) => void
 }
 
-export function SidePanel({ onCreate, onSave }: Props) {
+export function SidePanel({ onCreate, onAction }: Props) {
   const { getZoom } = useReactFlow()
   const panelRef = useRef<HTMLDivElement>(null)
   const [drag, setDrag] = useState<DragInfo | null>(null)
@@ -106,9 +110,9 @@ export function SidePanel({ onCreate, onSave }: Props) {
             key={item.key}
             role="button"
             className={`palette-item${item.createType ? ' draggable' : ''}`}
-            style={{ background: item.color }}
+            style={{ background: item.color, color: item.textColor }}
             onPointerDown={(e) => startDrag(e, item)}
-            onClick={item.action === 'save' ? onSave : undefined}
+            onClick={item.action ? () => onAction(item.action!) : undefined}
           >
             {item.label}
           </div>
