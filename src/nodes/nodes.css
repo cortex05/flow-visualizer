@@ -1,0 +1,50 @@
+.diagram-node {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border: 4px solid #000;
+  border-radius: 6px;
+  color: #111;
+  font-size: 14px;
+  text-align: center;
+}
+
+.diagram-node.selected {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.node-text {
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: text;
+}
+
+.node-text-placeholder {
+  opacity: 0.45;
+  font-style: italic;
+}
+
+.node-text-input {
+  width: 100%;
+  min-height: 1.4em;
+  field-sizing: content;
+  resize: none;
+  border: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 3px;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+}
+
+.box-handle {
+  width: 10px;
+  height: 10px;
+  background: #555;
+  border: 2px solid #fff;
+}

@@ -1,0 +1,24 @@
+import type { Node } from '@xyflow/react'
+
+// Shared look-and-feel values for the canvas, side panel and nodes.
+export const FIELD_BLACK = '#000000'
+export const PANEL_GRAY = '#4a4a4a'
+export const EDGE_COLOR = '#d9d9d9'
+
+export type CreatableNodeType = 'label' | 'box'
+
+// Default node size in flow units. The drag ghost is drawn at this size
+// times the current zoom, so the new node lands exactly where the ghost was.
+export const NODE_STYLES: Record<CreatableNodeType, { color: string; width: number; height: number }> = {
+  label: { color: '#9fd3f5', width: 160, height: 48 },
+  box: { color: '#f5f2e8', width: 180, height: 64 },
+}
+
+export const SAVE_COLOR = '#6abf69'
+
+export type TextData = { text: string; editing?: boolean }
+export type LabelNodeType = Node<TextData, 'label'>
+export type BoxNodeType = Node<TextData, 'box'>
+export type DiagramNode = LabelNodeType | BoxNodeType
+
+export const newId = () => crypto.randomUUID()
