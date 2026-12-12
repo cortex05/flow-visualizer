@@ -26,11 +26,11 @@ import './nodes/nodes.css'
 import { SidePanel } from './components/SidePanel'
 import { SaveModal } from './components/SaveModal'
 import { savePlan } from './diagram/storage'
-import { LabelNode } from './nodes/LabelNode'
+import { PlainNode } from './nodes/PlainNode'
 import { BoxNode, type Side } from './nodes/BoxNode'
 import { EDGE_COLOR, NODE_STYLES, newId, type CreatableNodeType, type DiagramNode } from './diagram/config'
 
-const nodeTypes: NodeTypes = { label: LabelNode, box: BoxNode }
+const nodeTypes: NodeTypes = { label: PlainNode, box: BoxNode, lonebox: PlainNode }
 
 // Every arrow gets the same look: a light line ending in a closed arrowhead.
 const arrowEdge = (connection: Connection): Edge => ({
