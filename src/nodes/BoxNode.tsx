@@ -1,4 +1,5 @@
-import { Handle, Position, type NodeProps } from '@xyflow/react'
+import { Handle, Position, type NodeProps, useReactFlow } from '@xyflow/react'
+import { DeleteButton } from './DeleteButton'
 import { NODE_STYLES, type BoxNodeType } from '../diagram/config'
 import { EditableText } from './EditableText'
 
@@ -14,6 +15,7 @@ const SIDES = [
 export type Side = (typeof SIDES)[number]['id']
 
 export function BoxNode({ id, data, selected }: NodeProps<BoxNodeType>) {
+  const { deleteElements } = useReactFlow()
   const { color, width, height } = NODE_STYLES.box
   return (
     <div
@@ -24,6 +26,14 @@ export function BoxNode({ id, data, selected }: NodeProps<BoxNodeType>) {
         <Handle key={s.id} id={s.id} type="source" position={s.position} className="box-handle" />
       ))}
       <EditableText id={id} text={data.text} editing={data.editing} />
+      {selected && (
+        // Deleting a node also removes every arrow attached to it.
+        <DeleteButton
+          label="Delete"
+          className="node-delete"
+          onClick={() => deleteElements({ nodes: [{ id }] })}
+        />
+      )}
     </div>
   )
 }

@@ -15,6 +15,7 @@ import {
   type Edge,
   type InternalNode,
   type IsValidConnection,
+  type EdgeTypes,
   type NodeTypes,
   type OnConnect,
   type OnConnectEnd,
@@ -28,14 +29,17 @@ import { SaveModal } from './components/SaveModal'
 import { savePlan } from './diagram/storage'
 import { PlainNode } from './nodes/PlainNode'
 import { BoxNode, type Side } from './nodes/BoxNode'
+import { ArrowEdge } from './edges/ArrowEdge'
 import { EDGE_COLOR, NODE_STYLES, newId, type CreatableNodeType, type DiagramNode } from './diagram/config'
 
 const nodeTypes: NodeTypes = { label: PlainNode, box: BoxNode, lonebox: PlainNode }
+const edgeTypes: EdgeTypes = { arrow: ArrowEdge }
 
 // Every arrow gets the same look: a light line ending in a closed arrowhead.
 const arrowEdge = (connection: Connection): Edge => ({
   ...connection,
   id: newId(),
+  type: 'arrow',
   style: { stroke: EDGE_COLOR, strokeWidth: 2 },
   markerEnd: { type: MarkerType.ArrowClosed, color: EDGE_COLOR },
 })
@@ -161,6 +165,7 @@ function Editor() {
         nodes={nodes}
         edges={edges}
         nodeTypes={nodeTypes}
+        edgeTypes={edgeTypes}
         onNodesChange={onNodesChange}
         onEdgesChange={onEdgesChange}
         onConnect={onConnect}
@@ -169,6 +174,7 @@ function Editor() {
         connectionMode={ConnectionMode.Loose}
         forceColorMode="dark"
         zoomOnDoubleClick={false}
+        deleteKeyCode={null} // deleting is done only with the × buttons
       >
         <Background />
         <Controls />
