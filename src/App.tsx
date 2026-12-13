@@ -28,7 +28,9 @@ import './nodes/nodes.css'
 import { SidePanel, type PanelAction } from './components/SidePanel'
 import { ConfirmModal } from './components/ConfirmModal'
 import { LoadModal } from './components/LoadModal'
-import { listPlans, loadPlan, savePlan, snapshot } from './diagram/storage'
+import { NameModal } from './components/NameModal'
+import { listFlows, readFlow, snapshot, writeFlow } from './diagram/storage'
+import { toFileName } from './diagram/names'
 import { PlainNode } from './nodes/PlainNode'
 import { BoxNode, type Side } from './nodes/BoxNode'
 import { ArrowEdge } from './edges/ArrowEdge'
@@ -67,8 +69,11 @@ function Editor() {
   const [nodes, setNodes, onNodesChange] = useNodesState<DiagramNode>([])
   const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([])
   const { screenToFlowPosition, getInternalNode, getNodes, getEdges, fitView } = useReactFlow<DiagramNode, Edge>()
-  const [saveOpen, setSaveOpen] = useState(false)
+  const [saveOpen, setSaveOpen] = useState(false) // "Save current plan?" — flow already has a file
+  const [nameOpen, setNameOpen] = useState(false) // name box — first save of a new flow
   const [loadKeys, setLoadKeys] = useState<string[] | null>(null) // null = load modal closed
+  // The flow on the field: its file (without .json) and the name the user typed.
+  const [currentFlow, setCurrentFlow] = useState<{ file: string; name: string } | null>(null)
   const nodesInitialized = useNodesInitialized()
   const fitAfterLoad = useRef(false)
   const [discardKey, setDiscardKey] = useState<string | null>(null) // flow waiting on "Discard unsaved changes?"
@@ -88,49 +93,88 @@ function Editor() {
     return () => clearTimeout(timer)
   }, [toast])
 
-  const confirmSave = useCallback(() => {
-    try {
-      const key = savePlan(getNodes(), getEdges())
-      if (key) lastSaved.current = snapshot(getNodes(), getEdges())
-      setToast(key ? { text: `Saved as ${key}`, kind: 'success' } : { text: 'Nothing to save', kind: 'info' })
-    } catch (err) {
-      console.error(err)
-      window.alert('Could not save the plan to local storage.')
-    }
+  const serverError = useCallback((err: unknown) => {
+    console.error(err)
+    setToast({ text: 'Could not reach the save server', kind: 'info' })
+  }, [])
+
+  // First save of a new flow: creates saved_diagrams/<file>.json.
+  // Resolves false if that file already exists, so the name box can say so.
+  const saveNew = useCallback(
+    async (name: string) => {
+      const file = toFileName(name)
+      const nodes = getNodes()
+      const edges = getEdges()
+      try {
+        if (!(await writeFlow(file, name, nodes, edges, false))) return false
+      } catch (err) {
+        serverError(err)
+        setNameOpen(false)
+        return true
+      }
+      lastSaved.current = snapshot(nodes, edges)
+      setCurrentFlow({ file, name })
+      setNameOpen(false)
+      setToast({ text: `Saved as ${name}`, kind: 'success' })
+      return true
+    },
+    [getNodes, getEdges, serverError],
+  )
+
+  // Re-save of the current flow: overwrites its own file.
+  const confirmSave = useCallback(async () => {
     setSaveOpen(false)
-  }, [getNodes, getEdges])
+    if (!currentFlow) return
+    const nodes = getNodes()
+    const edges = getEdges()
+    try {
+      await writeFlow(currentFlow.file, currentFlow.name, nodes, edges, true)
+    } catch (err) {
+      serverError(err)
+      return
+    }
+    lastSaved.current = snapshot(nodes, edges)
+    setToast({ text: `Saved ${currentFlow.name}`, kind: 'success' })
+  }, [currentFlow, getNodes, getEdges, serverError])
 
   // Replaces whatever is on the field with a saved flow.
   const loadIntoField = useCallback(
-    (key: string) => {
-      const plan = loadPlan(key)
+    async (file: string) => {
       setLoadKeys(null)
       setDiscardKey(null)
-      if (!plan) {
-        setToast({ text: `Could not load ${key}`, kind: 'info' })
+      let flow
+      try {
+        flow = await readFlow(file)
+      } catch (err) {
+        serverError(err)
         return
       }
-      const nodes = plan.nodes.map((n) => ({ ...n, data: { ...n.data } }) as DiagramNode)
-      const edges = plan.edges.map(({ id, source, target, sourceHandle, targetHandle }) =>
+      if (!flow) {
+        setToast({ text: `Could not load ${file}`, kind: 'info' })
+        return
+      }
+      const nodes = flow.nodes.map((n) => ({ ...n, data: { ...n.data } }) as DiagramNode)
+      const edges = flow.edges.map(({ id, source, target, sourceHandle, targetHandle }) =>
         arrowEdge({ source, target, sourceHandle: sourceHandle ?? null, targetHandle: targetHandle ?? null }, id),
       )
       setNodes(nodes)
       setEdges(edges)
       lastSaved.current = snapshot(nodes, edges)
+      setCurrentFlow({ file, name: flow.flow_name })
       fitAfterLoad.current = true
-      setToast({ text: `Loaded ${key}`, kind: 'success' })
+      setToast({ text: `Loaded ${flow.flow_name}`, kind: 'success' })
     },
-    [setNodes, setEdges],
+    [setNodes, setEdges, serverError],
   )
 
-  // Clicking a date: ask first if loading would throw away unsaved work.
+  // Clicking a name: ask first if loading would throw away unsaved work.
   const pickPlan = useCallback(
-    (key: string) => {
+    (file: string) => {
       if (hasUnsavedChanges()) {
         setLoadKeys(null)
-        setDiscardKey(key)
+        setDiscardKey(file)
       } else {
-        loadIntoField(key)
+        loadIntoField(file)
       }
     },
     [hasUnsavedChanges, loadIntoField],
@@ -144,10 +188,22 @@ function Editor() {
     }
   }, [nodesInitialized, fitView])
 
-  const onPanelAction = useCallback((action: PanelAction) => {
-    if (action === 'save') setSaveOpen(true)
-    else setLoadKeys(listPlans())
-  }, [])
+  const onPanelAction = useCallback(
+    async (action: PanelAction) => {
+      if (action === 'save') {
+        if (getNodes().length === 0) setToast({ text: 'Nothing to save', kind: 'info' })
+        else if (currentFlow) setSaveOpen(true)
+        else setNameOpen(true)
+        return
+      }
+      try {
+        setLoadKeys(await listFlows())
+      } catch (err) {
+        serverError(err)
+      }
+    },
+    [currentFlow, getNodes, serverError],
+  )
 
   // Adds a node, selects it and opens its text for editing.
   const addTextNode = useCallback(
@@ -249,8 +305,9 @@ function Editor() {
           zoomable
         />
       </ReactFlow>
-      <SidePanel onCreate={createFromPanel} onAction={onPanelAction} />
+      <SidePanel onCreate={createFromPanel} onAction={onPanelAction} flowName={currentFlow?.name} />
       {saveOpen && <ConfirmModal message="Save current plan?" onYes={confirmSave} onNo={() => setSaveOpen(false)} />}
+      {nameOpen && <NameModal onSave={saveNew} onCancel={() => setNameOpen(false)} />}
       {loadKeys && <LoadModal keys={loadKeys} onPick={pickPlan} onClose={() => setLoadKeys(null)} />}
       {discardKey && (
         <ConfirmModal

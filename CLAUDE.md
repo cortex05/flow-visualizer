@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A personal diagramming tool, built with Vite + React 19 + TypeScript + `@xyflow/react` (React Flow). You drag Labels and Boxes from a left-side panel onto a black canvas, connect Boxes with arrows, and save and load flows in localStorage. The owner specifies features one at a time. Ask before adding features or UI that weren't requested.
+A personal diagramming tool, built with Vite + React 19 + TypeScript + `@xyflow/react` (React Flow). You drag Labels and Boxes from a left-side panel onto a black canvas, connect Boxes with arrows, and save and load flows as JSON files in `saved_diagrams/`. The owner specifies features one at a time. Ask before adding features or UI that weren't requested.
 
 ## Commands
 
@@ -51,14 +51,25 @@ The installed `@xyflow/react` is **v13**. Most docs and examples online are for 
 
 **Deletion** is only through the red × buttons (`DeleteButton`). Keyboard deletion is turned off on purpose (`deleteKeyCode={null}`). `deleteElements` on a node also removes every edge attached to it. That is the intended behavior.
 
-**Persistence** (`src/diagram/storage.ts`, temporary by design):
-- **Key:** each flow is one localStorage entry, keyed `DD-MM-YY` (local time) from the *earliest* node `createdAt`. The same key overwrites.
-- **What's saved:** only diagram content. Nodes keep id, type, position, text and createdAt. Edges keep their endpoints and handles. UI state is not saved, and edge styling is reapplied on load through `arrowEdge()`.
-- **Listing:** `listPlans()` ignores localStorage keys that don't match the date pattern or don't parse as a plan.
+**Persistence:** flows are JSON files in `saved_diagrams/` at the project root. localStorage is no longer used.
+- **Server:** the browser can't write files, so `server/diagramsApi.ts` is a Vite plugin, registered in `vite.config.ts`, that serves the files through the dev and preview servers. **Saving and loading need `npm run dev` or `npm run preview`.** A static `dist/` build can't save. `server.watch.ignored` covers `saved_diagrams/`, so writing a file never reloads the page.
+- **Endpoints:**
+  - `GET /api/diagrams` → the file names, without `.json`
+  - `GET /api/diagrams/:name` → one file
+  - `PUT /api/diagrams/:name?overwrite=0|1` → write. Without overwrite it uses the `wx` flag, so an existing file returns 409, which the client shows as "name taken".
+  - Names must match `^[A-Za-z_-]+$`, which also blocks `../` paths.
+- **Client:** `src/diagram/storage.ts` has `listFlows()`, `readFlow()` and `writeFlow()`.
+- **File format:** `{ flow_name, nodes, edges }`. `flow_name` is the name exactly as the user typed it. Nodes keep id, type, position, text and createdAt. Edges keep their endpoints and handles. UI state is not saved, and edge styling is reapplied on load through `arrowEdge()`.
+- **Naming** (`src/diagram/names.ts`): the name box accepts letters and spaces only. The file name is trimmed and lowercased, then 1 space → `_`, 2 spaces → `__`, and 3 or more → `_`.
+- **Save flow:**
+  - `currentFlow` in App tracks the open flow's file and name, which the panel shows at the top.
+  - With no current flow, "save" opens `NameModal`. It creates a new file and never overwrites; a taken name shows a red notice for 3s.
+  - With a current flow, "save" asks "Save current plan?" and then overwrites that flow's own file.
+  - An empty field shows "Nothing to save" straight away.
 - **Unsaved changes:** `snapshot()` serializes nodes and edges the same way saving does. App keeps `lastSaved` (a ref) updated on every save and load, and compares against it to decide whether to show "Discard unsaved changes?" before a load. An empty field never counts as unsaved.
 - **After loading:** `fitView` runs once `useNodesInitialized()` reports the loaded nodes have been measured.
 
-**Modals and messages:** `Modal` is the shared shell (backdrop, Escape and outside-click close). `ConfirmModal` (Yes/No) and `LoadModal` build on it. The toast messages live in App state.
+**Modals and messages:** `Modal` is the shared shell (backdrop, Escape and outside-click close). `ConfirmModal` (Yes/No), `NameModal` and `LoadModal` build on it. The toast messages live in App state.
 
 ## UI conventions set by the owner
 

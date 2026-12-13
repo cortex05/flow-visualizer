@@ -1,6 +1,6 @@
 import { Modal } from './Modal'
 
-type Props = { keys: string[]; onPick: (key: string) => void; onClose: () => void }
+type Props = { keys: string[]; onPick: (key: string) => void; onClose: () => void } // keys = saved file names
 
 export function LoadModal({ keys, onPick, onClose }: Props) {
   return (

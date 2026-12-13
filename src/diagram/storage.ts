@@ -1,22 +1,15 @@
 import type { Edge } from '@xyflow/react'
 import type { DiagramNode } from './config'
 
-// Temporary persistence: one localStorage entry per plan, keyed by the date
-// (DD-MM-YY, local time) the plan's first node was created. Saving again on a
-// plan with the same key overwrites it.
-
-const KEY_PATTERN = /^(\d{2})-(\d{2})-(\d{2})$/
-
-const pad = (n: number) => String(n).padStart(2, '0')
-
-export const dateKey = (ms: number) => {
-  const d = new Date(ms)
-  return `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${pad(d.getFullYear() % 100)}`
-}
+// Flows are saved as JSON files in <project>/saved_diagrams through the dev
+// server's /api/diagrams endpoints (server/diagramsApi.ts). Needs `npm run dev`
+// (or `npm run preview`) to be running.
 
 export type SavedNode = Pick<DiagramNode, 'id' | 'type' | 'position'> & { data: { text: string; createdAt?: number } }
 export type SavedEdge = Pick<Edge, 'id' | 'source' | 'sourceHandle' | 'target' | 'targetHandle'>
 export type SavedPlan = { nodes: SavedNode[]; edges: SavedEdge[] }
+/** File format: flow_name is exactly what the user typed. */
+export type SavedFlow = SavedPlan & { flow_name: string }
 
 // Keep only what describes the diagram, not UI state like selection/editing.
 const toPlan = (nodes: DiagramNode[], edges: Edge[]): SavedPlan => ({
@@ -41,37 +34,42 @@ const toPlan = (nodes: DiagramNode[], edges: Edge[]): SavedPlan => ({
  */
 export const snapshot = (nodes: DiagramNode[], edges: Edge[]) => JSON.stringify(toPlan(nodes, edges))
 
-/** Saves the plan and returns its key, or null when there is nothing to save. */
-export function savePlan(nodes: DiagramNode[], edges: Edge[]): string | null {
-  if (nodes.length === 0) return null
+const API = '/api/diagrams'
 
-  const firstCreated = Math.min(...nodes.map((n) => n.data.createdAt ?? Date.now()))
-  const key = dateKey(firstCreated)
-
-  localStorage.setItem(key, snapshot(nodes, edges))
-  return key
+async function request(url: string, init?: RequestInit): Promise<Response> {
+  const res = await fetch(url, init)
+  if (!res.ok && res.status !== 409) throw new Error(`${init?.method ?? 'GET'} ${url} failed: ${res.status}`)
+  return res
 }
 
-/** Reads a saved plan, or null if the key is missing or isn't a valid plan. */
-export function loadPlan(key: string): SavedPlan | null {
-  try {
-    const plan = JSON.parse(localStorage.getItem(key) ?? 'null')
-    if (plan && Array.isArray(plan.nodes) && Array.isArray(plan.edges)) return plan as SavedPlan
-  } catch {
-    // not JSON → not one of ours
-  }
-  return null
+/** File names (without .json) in saved_diagrams, sorted. */
+export async function listFlows(): Promise<string[]> {
+  return (await request(API)).json()
 }
 
-// DD-MM-YY → sortable number YYMMDD.
-const sortValue = (key: string) => {
-  const [, dd, mm, yy] = KEY_PATTERN.exec(key)!
-  return Number(yy + mm + dd)
+/** Reads one saved flow, or null if it isn't a valid flow file. */
+export async function readFlow(file: string): Promise<SavedFlow | null> {
+  const flow = await (await request(`${API}/${encodeURIComponent(file)}`)).json()
+  if (!flow || !Array.isArray(flow.nodes) || !Array.isArray(flow.edges)) return null
+  return { ...flow, flow_name: typeof flow.flow_name === 'string' ? flow.flow_name : file }
 }
 
-/** Keys of all saved plans, newest date first. Other localStorage entries are ignored. */
-export function listPlans(): string[] {
-  return Object.keys(localStorage)
-    .filter((key) => KEY_PATTERN.test(key) && loadPlan(key) !== null)
-    .sort((a, b) => sortValue(b) - sortValue(a))
+/**
+ * Writes saved_diagrams/<file>.json. Returns false if the file already exists
+ * and `overwrite` is false (name taken).
+ */
+export async function writeFlow(
+  file: string,
+  flowName: string,
+  nodes: DiagramNode[],
+  edges: Edge[],
+  overwrite: boolean,
+): Promise<boolean> {
+  const body: SavedFlow = { flow_name: flowName, ...toPlan(nodes, edges) }
+  const res = await request(`${API}/${encodeURIComponent(file)}?overwrite=${overwrite ? 1 : 0}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  return res.status !== 409
 }

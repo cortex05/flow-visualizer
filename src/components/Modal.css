@@ -92,3 +92,42 @@
   background: #ddd6c1;
   transform: scale(1.02);
 }
+
+/* Name modal: text input with an error line beneath it. */
+.modal-field {
+  padding: 0 20px 12px;
+}
+
+.modal-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 4px solid #000;
+  border-radius: 6px;
+  background: #f5f2e8;
+  color: #111;
+  font: inherit;
+  font-size: 16px;
+}
+
+.modal-input:focus {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.modal-input[aria-invalid='true'] {
+  border-color: #e05a5a;
+}
+
+.modal-error {
+  min-height: 1.4em; /* reserve the line so the modal doesn't jump */
+  margin: 6px 0 0;
+  color: #ff6b6b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal-button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.7) brightness(0.7);
+}

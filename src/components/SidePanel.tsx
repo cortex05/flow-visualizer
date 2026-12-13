@@ -36,9 +36,10 @@ type DragInfo = {
 type Props = {
   onCreate: (type: CreatableNodeType, screenTopLeft: XYPosition) => void
   onAction: (action: PanelAction) => void
+  flowName?: string // name of the loaded/saved flow, shown at the top
 }
 
-export function SidePanel({ onCreate, onAction }: Props) {
+export function SidePanel({ onCreate, onAction, flowName }: Props) {
   const { getZoom } = useReactFlow()
   const panelRef = useRef<HTMLDivElement>(null)
   const [drag, setDrag] = useState<DragInfo | null>(null)
@@ -105,6 +106,11 @@ export function SidePanel({ onCreate, onAction }: Props) {
   return (
     <>
       <div ref={panelRef} className="side-panel">
+        {flowName && (
+          <div className="flow-name" title={flowName}>
+            {flowName}
+          </div>
+        )}
         {ITEMS.map((item) => (
           <div
             key={item.key}

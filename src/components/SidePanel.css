@@ -51,3 +51,14 @@ body.is-dragging * {
 .palette-item:not(.draggable) {
   cursor: pointer;
 }
+
+/* Name of the flow currently on the field. */
+.flow-name {
+  padding: 4px 2px 8px;
+  border-bottom: 2px solid #000;
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
