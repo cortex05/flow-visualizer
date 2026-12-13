@@ -1,0 +1,667 @@
+{
+  "flow_name": "courses",
+  "nodes": [
+    {
+      "id": "c20bc03c-1b63-4b52-91b0-695f497a87d4",
+      "type": "label",
+      "position": {
+        "x": 194.2780156802914,
+        "y": 6.457151140485493
+      },
+      "data": {
+        "text": "Electives",
+        "createdAt": 1797116729003
+      }
+    },
+    {
+      "id": "ac25ee82-fad9-4c44-8542-eb802a7bb2b8",
+      "type": "lonebox",
+      "position": {
+        "x": 177.77665795771122,
+        "y": 62.00003705705916
+      },
+      "data": {
+        "text": "Health",
+        "createdAt": 1797116735873
+      }
+    },
+    {
+      "id": "3902bceb-4b71-4fee-b2cd-6a4868c86e7c",
+      "type": "lonebox",
+      "position": {
+        "x": 179.89528420136844,
+        "y": 146.12862723214283
+      },
+      "data": {
+        "text": "Government",
+        "createdAt": 1797116793625
+      }
+    },
+    {
+      "id": "a4714f53-37e4-48cd-b8cb-1cbdea9ca753",
+      "type": "lonebox",
+      "position": {
+        "x": 185.71168275645266,
+        "y": 235.3857639857701
+      },
+      "data": {
+        "text": "Communication",
+        "createdAt": 1797116798918
+      }
+    },
+    {
+      "id": "c9c3aadc-3fc7-4f3a-829c-9e3bd2db5082",
+      "type": "lonebox",
+      "position": {
+        "x": 190.5268018387884,
+        "y": 321.58573695591514
+      },
+      "data": {
+        "text": "Composition",
+        "createdAt": 1797116807914
+      }
+    },
+    {
+      "id": "98ce961f-ea2f-479b-890d-b98f431f797d",
+      "type": "lonebox",
+      "position": {
+        "x": 192.35394344476543,
+        "y": 420.8143092564174
+      },
+      "data": {
+        "text": "Natural Science",
+        "createdAt": 1797116814866
+      }
+    },
+    {
+      "id": "d3134672-eab5-4c16-9609-e3ca6459db5d",
+      "type": "label",
+      "position": {
+        "x": 447.4303207193734,
+        "y": 5.414295196533185
+      },
+      "data": {
+        "text": "Java",
+        "createdAt": 1797116834172
+      }
+    },
+    {
+      "id": "df3aad66-0ae1-4ea5-adf4-75508ec56ff3",
+      "type": "box",
+      "position": {
+        "x": 430.4662317232477,
+        "y": 71.18576703752788
+      },
+      "data": {
+        "text": "Fundamentals",
+        "createdAt": 1797116841668
+      }
+    },
+    {
+      "id": "92ee8ad3-6307-44ae-b008-f9173de236c2",
+      "type": "box",
+      "position": {
+        "x": 434.4814007504401,
+        "y": 184.6714651925223
+      },
+      "data": {
+        "text": "Frameworks",
+        "createdAt": 1797116848966
+      }
+    },
+    {
+      "id": "5d2e0756-137c-4df5-b1a9-7079eca3ec10",
+      "type": "box",
+      "position": {
+        "x": 435.41199957288194,
+        "y": 286.04288591657365
+      },
+      "data": {
+        "text": "Advanced",
+        "createdAt": 1797116859152
+      }
+    },
+    {
+      "id": "8c2c3294-58ad-4d0b-93e8-6aab85692e2e",
+      "type": "box",
+      "position": {
+        "x": 429.78235618651195,
+        "y": 384.2144034249442
+      },
+      "data": {
+        "text": "Backend Programming",
+        "createdAt": 1797116884840
+      }
+    },
+    {
+      "id": "6fc99178-c76b-476e-a63d-d300a26b4eb6",
+      "type": "label",
+      "position": {
+        "x": 679.808870263146,
+        "y": 13.985748291015607
+      },
+      "data": {
+        "text": "Data",
+        "createdAt": 1797116901408
+      }
+    },
+    {
+      "id": "55a043b3-449d-459d-93a5-cf03d7afe8b0",
+      "type": "box",
+      "position": {
+        "x": 660.2529929954775,
+        "y": 76.10004207066126
+      },
+      "data": {
+        "text": "DSA I",
+        "createdAt": 1797116906492
+      }
+    },
+    {
+      "id": "cd57614f-9bb3-47f0-b332-8b909138786c",
+      "type": "box",
+      "position": {
+        "x": 663.0542602611947,
+        "y": 173.47145734514507
+      },
+      "data": {
+        "text": "DSA II",
+        "createdAt": 1797116911676
+      }
+    },
+    {
+      "id": "f22445a7-1a57-496e-8120-20ff40e8ff64",
+      "type": "label",
+      "position": {
+        "x": 885.0843639335162,
+        "y": 9.871449061802437
+      },
+      "data": {
+        "text": "SQL",
+        "createdAt": 1797116925200
+      }
+    },
+    {
+      "id": "0e0fc996-f947-4a84-8201-fc744afa58d0",
+      "type": "lonebox",
+      "position": {
+        "x": 878.5387866246043,
+        "y": 75.07146126883369
+      },
+      "data": {
+        "text": "Management",
+        "createdAt": 1797116949532
+      }
+    },
+    {
+      "id": "b89e04ea-187d-4a2a-bbcd-41aebfbe7890",
+      "type": "lonebox",
+      "position": {
+        "x": 889.8246412888873,
+        "y": 163.9857984270368
+      },
+      "data": {
+        "text": "Applications",
+        "createdAt": 1797116962584
+      }
+    },
+    {
+      "id": "e76bda9b-1745-44f6-83d2-f35c9b0c7cdb",
+      "type": "label",
+      "position": {
+        "x": 1146.9115328480725,
+        "y": 5.414307730538489
+      },
+      "data": {
+        "text": "Math",
+        "createdAt": 1797116969096
+      }
+    },
+    {
+      "id": "de0d4244-951e-4eb9-8180-40900696e54f",
+      "type": "box",
+      "position": {
+        "x": 1123.3823317724496,
+        "y": 75.04288591657365
+      },
+      "data": {
+        "text": "Calculus",
+        "createdAt": 1797116975496
+      }
+    },
+    {
+      "id": "712d6afd-20bb-4d8f-9ffd-772d2351aafe",
+      "type": "box",
+      "position": {
+        "x": 1144.3589140993615,
+        "y": 183.92371083745644
+      },
+      "data": {
+        "text": "Discrete Mathematics I",
+        "createdAt": 1797116996646
+      }
+    },
+    {
+      "id": "0f7d2277-5714-46c8-af27-864c8e45958a",
+      "type": "box",
+      "position": {
+        "x": 1173.7716377582635,
+        "y": 280.7621252658438
+      },
+      "data": {
+        "text": "Discrete Mathematics II",
+        "createdAt": 1797117005464
+      }
+    },
+    {
+      "id": "b695a2a1-e84c-4350-9ec8-7403a868d485",
+      "type": "label",
+      "position": {
+        "x": 1485.562748173739,
+        "y": -73.04281888689314
+      },
+      "data": {
+        "text": "Fundamentals",
+        "createdAt": 1797117083042
+      }
+    },
+    {
+      "id": "045ff763-2a2f-470a-a73a-4518827c4d96",
+      "type": "box",
+      "position": {
+        "x": 1356.0958751096177,
+        "y": 73.47145734514507
+      },
+      "data": {
+        "text": "Foundations of Programming",
+        "createdAt": 1797117091587
+      }
+    },
+    {
+      "id": "37827752-3703-4546-8c8a-e9fdc90cca9d",
+      "type": "box",
+      "position": {
+        "x": 1356.3671699655042,
+        "y": 196.2428981236049
+      },
+      "data": {
+        "text": "Mathematics for Programming",
+        "createdAt": 1797117114743
+      }
+    },
+    {
+      "id": "b0701ad2-a01b-4a19-98bb-3a8cb0a99ba4",
+      "type": "box",
+      "position": {
+        "x": 1573.453675456461,
+        "y": 78.9857461111886
+      },
+      "data": {
+        "text": "Applied probability and Statistics",
+        "createdAt": 1797117177903
+      }
+    },
+    {
+      "id": "09306751-1d60-41c4-9c05-08c62b52558e",
+      "type": "box",
+      "position": {
+        "x": 1605.0927213858192,
+        "y": 181.50003051757812
+      },
+      "data": {
+        "text": "Web Design and Fund",
+        "createdAt": 1797117207985
+      }
+    },
+    {
+      "id": "07edb995-05cb-428a-a93f-c6f1eeb75b89",
+      "type": "label",
+      "position": {
+        "x": 2177.95729349832,
+        "y": -102.3571493966239
+      },
+      "data": {
+        "text": "AI",
+        "createdAt": 1797117258676
+      }
+    },
+    {
+      "id": "66cf69c5-1abf-4db2-89dc-4918a186506b",
+      "type": "box",
+      "position": {
+        "x": 2073.65302688539,
+        "y": -20.2556399244855
+      },
+      "data": {
+        "text": "Practical Applications of Prompt",
+        "createdAt": 1797117264384
+      }
+    },
+    {
+      "id": "1da8867a-4c4f-4d64-8308-9d5ba499fb4e",
+      "type": "box",
+      "position": {
+        "x": 1480.9974763855794,
+        "y": -10.499954223632827
+      },
+      "data": {
+        "text": "Introduction to Computer science",
+        "createdAt": 1797117314332
+      }
+    },
+    {
+      "id": "81ed43a1-1835-4265-a4d8-c6f8065f9614",
+      "type": "box",
+      "position": {
+        "x": 1690.7110735376566,
+        "y": -6.27135140555248
+      },
+      "data": {
+        "text": "Network + Security-functions",
+        "createdAt": 1797117699537
+      }
+    },
+    {
+      "id": "2ed0d82b-8edc-4964-8d5d-13cdaee6264c",
+      "type": "box",
+      "position": {
+        "x": 1805.5097890781242,
+        "y": 80.92861502511158
+      },
+      "data": {
+        "text": "Version Control",
+        "createdAt": 1797117754509
+      }
+    },
+    {
+      "id": "b8453c99-3175-4816-bfc7-677dbabfe9e5",
+      "type": "label",
+      "position": {
+        "x": 1516.2303085123422,
+        "y": 367.0428902762277
+      },
+      "data": {
+        "text": "Intermediate",
+        "createdAt": 1797117868198
+      }
+    },
+    {
+      "id": "0882f371-26af-4e2a-8a08-9eb8ce738275",
+      "type": "box",
+      "position": {
+        "x": 1327.5829837158549,
+        "y": 442.55721173967635
+      },
+      "data": {
+        "text": "Scripting and Programming Applications",
+        "createdAt": 1797117875178
+      }
+    },
+    {
+      "id": "5a5bdc70-dcb8-474e-9b3f-0613d0e4fc40",
+      "type": "box",
+      "position": {
+        "x": 1548.5558299028467,
+        "y": 455.90004185267856
+      },
+      "data": {
+        "text": "Operating Systems for Computer science",
+        "createdAt": 1797117927882
+      }
+    },
+    {
+      "id": "ab888e90-82d9-4950-b693-6e6225972158",
+      "type": "box",
+      "position": {
+        "x": 1761.8265227601846,
+        "y": 464.55718122209817
+      },
+      "data": {
+        "text": "Fundamentals of Information Security",
+        "createdAt": 1797118016938
+      }
+    },
+    {
+      "id": "17fa5c34-0ebd-4653-8145-4b12356bd1a2",
+      "type": "box",
+      "position": {
+        "x": 993.7364605954454,
+        "y": 389.84292969635266
+      },
+      "data": {
+        "text": "Linear Algebra for Engineers",
+        "createdAt": 1797118135361
+      }
+    },
+    {
+      "id": "0e4f8310-7486-4a98-8415-2cdedb8c6734",
+      "type": "box",
+      "position": {
+        "x": 1446.4088458490835,
+        "y": 567.3857770647321
+      },
+      "data": {
+        "text": "Computer Architecture",
+        "createdAt": 1797118180702
+      }
+    },
+    {
+      "id": "66f0421e-a234-40e7-93c1-9bad7e1c8f76",
+      "type": "box",
+      "position": {
+        "x": 1681.3823317724496,
+        "y": 564.9286891392298
+      },
+      "data": {
+        "text": "Linux foundations",
+        "createdAt": 1797118226809
+      }
+    },
+    {
+      "id": "e2ec6b54-1cda-408e-91d8-5526e73a2243",
+      "type": "box",
+      "position": {
+        "x": 1289.4826730029413,
+        "y": 654.0428815569196
+      },
+      "data": {
+        "text": "AWS Developer",
+        "createdAt": 1797118257461
+      }
+    },
+    {
+      "id": "c50b99f9-d659-4392-a3d7-d0dd271d2a6c",
+      "type": "box",
+      "position": {
+        "x": 1533.7968549597522,
+        "y": 654.414315359933
+      },
+      "data": {
+        "text": "Agile for Software Engineering",
+        "createdAt": 1797118319936
+      }
+    },
+    {
+      "id": "82e4e018-cb4e-479d-b522-68382b5f0da6",
+      "type": "box",
+      "position": {
+        "x": 1249.2397431774077,
+        "y": 566.0714634486608
+      },
+      "data": {
+        "text": "Software Design and Quality Assurance",
+        "createdAt": 1797118373342
+      }
+    },
+    {
+      "id": "b327240d-68e9-4fff-be58-b42d34568a7b",
+      "type": "label",
+      "position": {
+        "x": 829.6717859663702,
+        "y": 712.8973587107764
+      },
+      "data": {
+        "text": "Late",
+        "createdAt": 1797119334463
+      }
+    },
+    {
+      "id": "76bd0f3d-bff8-4b33-8a1c-6e6c0e68cc78",
+      "type": "box",
+      "position": {
+        "x": 744.761441587271,
+        "y": 801.3822070921001
+      },
+      "data": {
+        "text": "Introduction to Systems + Thinking Applications",
+        "createdAt": 1797119338565
+      }
+    },
+    {
+      "id": "c5d0a095-0171-4d34-a948-e74e00cf71e7",
+      "type": "box",
+      "position": {
+        "x": 1830.5641883399603,
+        "y": 186.79493591642353
+      },
+      "data": {
+        "text": "Ethics in Technology",
+        "createdAt": 1797119389943
+      }
+    },
+    {
+      "id": "66bf2f8e-fa85-486f-b5e5-38c5bbc76ab8",
+      "type": "box",
+      "position": {
+        "x": 2293.5309537917933,
+        "y": -18.154608452216902
+      },
+      "data": {
+        "text": "Introduction to AI for Computer Science",
+        "createdAt": 1797119431477
+      }
+    },
+    {
+      "id": "9fb5f7c6-0046-4003-90a6-048a707c3a8d",
+      "type": "box",
+      "position": {
+        "x": 2289.863292733713,
+        "y": 137.7308541616021
+      },
+      "data": {
+        "text": "AI Optimization for Computer Science",
+        "createdAt": 1797119475950
+      }
+    },
+    {
+      "id": "20d36795-515d-4639-b901-d03ea90a3bf4",
+      "type": "box",
+      "position": {
+        "x": 2288.4660255063122,
+        "y": 258.1129317235672
+      },
+      "data": {
+        "text": "Advanced AI + ML",
+        "createdAt": 1797119519347
+      }
+    },
+    {
+      "id": "e1d02286-4da5-45f7-afea-0991e3f3ec6d",
+      "type": "box",
+      "position": {
+        "x": 946.9132602382614,
+        "y": 790.7388359769708
+      },
+      "data": {
+        "text": "Computer Science Project Development with Team",
+        "createdAt": 1797119582278
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "c95d4a4e-b316-418f-8e8a-7afe5e87eec2",
+      "source": "df3aad66-0ae1-4ea5-adf4-75508ec56ff3",
+      "sourceHandle": "bottom",
+      "target": "92ee8ad3-6307-44ae-b008-f9173de236c2",
+      "targetHandle": "top"
+    },
+    {
+      "id": "bcad67f5-f863-494e-8714-cff44ed0a782",
+      "source": "92ee8ad3-6307-44ae-b008-f9173de236c2",
+      "sourceHandle": "bottom",
+      "target": "5d2e0756-137c-4df5-b1a9-7079eca3ec10",
+      "targetHandle": "top"
+    },
+    {
+      "id": "dc1ae414-d68b-49f8-ad56-dacc3e72fc65",
+      "source": "5d2e0756-137c-4df5-b1a9-7079eca3ec10",
+      "sourceHandle": "bottom",
+      "target": "8c2c3294-58ad-4d0b-93e8-6aab85692e2e",
+      "targetHandle": "top"
+    },
+    {
+      "id": "8800b977-d089-422e-ba4b-d7a61bf07336",
+      "source": "55a043b3-449d-459d-93a5-cf03d7afe8b0",
+      "sourceHandle": "bottom",
+      "target": "cd57614f-9bb3-47f0-b332-8b909138786c",
+      "targetHandle": "top"
+    },
+    {
+      "id": "088f589e-22b4-4d0c-b6cc-ba158c092b0b",
+      "source": "de0d4244-951e-4eb9-8180-40900696e54f",
+      "sourceHandle": "bottom",
+      "target": "712d6afd-20bb-4d8f-9ffd-772d2351aafe",
+      "targetHandle": "top"
+    },
+    {
+      "id": "b16b10fa-7fe8-4f14-b4f6-2449b24c5b2a",
+      "source": "712d6afd-20bb-4d8f-9ffd-772d2351aafe",
+      "sourceHandle": "bottom",
+      "target": "0f7d2277-5714-46c8-af27-864c8e45958a",
+      "targetHandle": "top"
+    },
+    {
+      "id": "94cb0e24-b9cc-4b37-96e6-562f08bc0ffc",
+      "source": "045ff763-2a2f-470a-a73a-4518827c4d96",
+      "sourceHandle": "bottom",
+      "target": "37827752-3703-4546-8c8a-e9fdc90cca9d",
+      "targetHandle": "top"
+    },
+    {
+      "id": "23acbb4e-b13a-4150-81dd-d500f4614736",
+      "source": "81ed43a1-1835-4265-a4d8-c6f8065f9614",
+      "sourceHandle": "bottom",
+      "target": "ab888e90-82d9-4950-b693-6e6225972158",
+      "targetHandle": "top"
+    },
+    {
+      "id": "54f639a5-c083-4c3c-ad88-4b6c90fb35a3",
+      "source": "de0d4244-951e-4eb9-8180-40900696e54f",
+      "sourceHandle": "bottom",
+      "target": "17fa5c34-0ebd-4653-8145-4b12356bd1a2",
+      "targetHandle": "top"
+    },
+    {
+      "id": "f9634f5d-16a1-469d-9a85-6ce2637e58c4",
+      "source": "5a5bdc70-dcb8-474e-9b3f-0613d0e4fc40",
+      "sourceHandle": "bottom",
+      "target": "0e4f8310-7486-4a98-8415-2cdedb8c6734",
+      "targetHandle": "top"
+    },
+    {
+      "id": "ae85dc4d-1b90-439b-8179-f74feeb16feb",
+      "source": "66bf2f8e-fa85-486f-b5e5-38c5bbc76ab8",
+      "sourceHandle": "bottom",
+      "target": "9fb5f7c6-0046-4003-90a6-048a707c3a8d",
+      "targetHandle": "top"
+    },
+    {
+      "id": "dc7dd503-a205-44b1-bd0e-90d6d9e10136",
+      "source": "9fb5f7c6-0046-4003-90a6-048a707c3a8d",
+      "sourceHandle": "bottom",
+      "target": "20d36795-515d-4639-b901-d03ea90a3bf4",
+      "targetHandle": "top"
+    }
+  ]
+}
