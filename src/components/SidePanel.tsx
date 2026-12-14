@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useReactFlow, type XYPosition } from '@xyflow/react'
-import { LOAD_COLOR, NODE_STYLES, SAVE_COLOR, type CreatableNodeType } from '../diagram/config'
+import { EXPORT_COLOR, LOAD_COLOR, NODE_STYLES, SAVE_COLOR, type CreatableNodeType } from '../diagram/config'
 import './SidePanel.css'
 
 type PaletteItem = {
@@ -20,9 +20,10 @@ const ITEMS: PaletteItem[] = [
   { key: 'lonebox', label: 'Lone Box', color: NODE_STYLES.lonebox.color, createType: 'lonebox' },
   { key: 'save', label: 'Save', color: SAVE_COLOR, action: 'save' },
   { key: 'load', label: 'Load', color: LOAD_COLOR, textColor: '#fff', action: 'load' },
+  { key: 'export', label: 'Export', color: EXPORT_COLOR, action: 'export' },
 ]
 
-export type PanelAction = 'save' | 'load'
+export type PanelAction = 'save' | 'load' | 'export'
 
 type DragInfo = {
   type: CreatableNodeType

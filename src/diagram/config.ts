@@ -17,6 +17,7 @@ export const NODE_STYLES: Record<CreatableNodeType, { color: string; width: numb
 
 export const SAVE_COLOR = '#6abf69'
 export const LOAD_COLOR = '#1f3d7a'
+export const EXPORT_COLOR = '#f0a04b'
 
 export type TextData = {
   text: string

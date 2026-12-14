@@ -31,6 +31,7 @@ import { LoadModal } from './components/LoadModal'
 import { NameModal } from './components/NameModal'
 import { listFlows, readFlow, snapshot, writeFlow } from './diagram/storage'
 import { toFileName } from './diagram/names'
+import { downloadFlowPng } from './diagram/exportImage'
 import { PlainNode } from './nodes/PlainNode'
 import { BoxNode, type Side } from './nodes/BoxNode'
 import { ArrowEdge } from './edges/ArrowEdge'
@@ -188,8 +189,35 @@ function Editor() {
     }
   }, [nodesInitialized, fitView])
 
+  // Downloads the whole flow as <flow file>.png (or flow.png if unsaved).
+  const exportImage = useCallback(async () => {
+    if (getNodes().length === 0) {
+      setToast({ text: 'Nothing to export', kind: 'info' })
+      return
+    }
+    // Keep the picture clean: commit any open text box and clear the selection
+    // (which would otherwise show outlines and × buttons), then let it render.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    setNodes((nds) => nds.map((n) => (n.selected ? { ...n, selected: false } : n)))
+    setEdges((eds) => eds.map((e) => (e.selected ? { ...e, selected: false } : e)))
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+
+    const fileName = `${currentFlow?.file ?? 'flow'}.png`
+    try {
+      await downloadFlowPng(getNodes(), fileName)
+      setToast({ text: `Exported ${fileName}`, kind: 'success' })
+    } catch (err) {
+      console.error(err)
+      setToast({ text: 'Could not export the image', kind: 'info' })
+    }
+  }, [currentFlow, getNodes, setNodes, setEdges])
+
   const onPanelAction = useCallback(
     async (action: PanelAction) => {
+      if (action === 'export') {
+        exportImage()
+        return
+      }
       if (action === 'save') {
         if (getNodes().length === 0) setToast({ text: 'Nothing to save', kind: 'info' })
         else if (currentFlow) setSaveOpen(true)
@@ -202,7 +230,7 @@ function Editor() {
         serverError(err)
       }
     },
-    [currentFlow, getNodes, serverError],
+    [currentFlow, exportImage, getNodes, serverError],
   )
 
   // Adds a node, selects it and opens its text for editing.

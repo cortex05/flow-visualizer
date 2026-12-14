@@ -35,7 +35,7 @@ The installed `@xyflow/react` is **v13**. Most docs and examples online are for 
 - The ghost is sized as `NODE_STYLES` size × current zoom, so the node lands exactly where the ghost was.
 - The ghost is portaled to `<body>`. The panel's `transform` would otherwise break `position: fixed`.
 - A node is created only if the ghost is released *fully outside* the panel's bounds.
-- Non-draggable panel buttons (`save`, `load`) send a `PanelAction` up to App through `onAction`.
+- Non-draggable panel buttons (`save`, `load`, `export`) send a `PanelAction` up to App through `onAction`.
 
 **Edges** must always be built with the `arrowEdge()` helper in `App.tsx`. It sets `type: 'arrow'`, `animated: true` (restyled in `index.css` as round dots flowing toward the arrowhead), the stroke and the closed arrowhead.
 - `ArrowEdge` (`src/edges/`) draws a right-angled path from `routeOrthogonal()` (`src/edges/routing.ts`) and shows a delete × at the path's midpoint when the edge is selected.
@@ -68,6 +68,13 @@ The installed `@xyflow/react` is **v13**. Most docs and examples online are for 
   - An empty field shows "Nothing to save" straight away.
 - **Unsaved changes:** `snapshot()` serializes nodes and edges the same way saving does. App keeps `lastSaved` (a ref) updated on every save and load, and compares against it to decide whether to show "Discard unsaved changes?" before a load. An empty field never counts as unsaved.
 - **After loading:** `fitView` runs once `useNodesInitialized()` reports the loaded nodes have been measured.
+
+**PNG export** (`src/diagram/exportImage.ts`):
+- Uses `html-to-image`, pinned at **1.11.11** as React Flow's docs recommend, because later versions have a rendering bug. Don't upgrade it casually.
+- It captures only `.react-flow__viewport`, so the panel, controls and minimap are excluded.
+- The image is sized to `getNodesBounds()` plus 40px padding, scaled down so neither side exceeds 4000px, rendered at 2× on a black background, with connection handles filtered out.
+- Before capturing, App commits any open text box and clears the selection.
+- The file is `<currentFlow.file>.png`, or `flow.png` for an unsaved flow.
 
 **Modals and messages:** `Modal` is the shared shell (backdrop, Escape and outside-click close). `ConfirmModal` (Yes/No), `NameModal` and `LoadModal` build on it. The toast messages live in App state.
 
